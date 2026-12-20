@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText android:id="@+id/customerName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Имя покупателя *" android:maxLength="100" />
+    <EditText android:id="@+id/customerPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="+7-999-999-99-99 *" android:inputType="phone" android:maxLength="16" />
+    <EditText android:id="@+id/customerEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Email *" android:inputType="textEmailAddress" android:maxLength="100" />
+    <CheckBox android:id="@+id/customerActive" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Покупатель активен" />
+    <TextView android:id="@+id/customerError" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/danger" android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Окно статистики: 11 показателей + уникальные даты/период + агрегат по покупателям. -->
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ru.mirea.farmermarket.fx.controller.StatisticsController"
+      stylesheets="@../css/app.css"
+      spacing="10" styleClass="dialog-pane" prefWidth="560" prefHeight="620">
+    <padding>
+        <Insets top="14" right="16" bottom="14" left="16"/>
+    </padding>
+
+    <Label text="Статистика по заказам" styleClass="dialog-title"/>
+
+    <GridPane hgap="16" vgap="7">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="45"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="30"/>
+        </columnConstraints>
+
+        <Label text="Показатель" styleClass="stats-header" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label text="Значение" styleClass="stats-header" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Показатель" styleClass="stats-header" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+        <Label text="Всего заказов" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="totalOrdersLabel" text="0" styleClass="stats-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Заказов в статусе «Создан»" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+        <Label text="Всего покупателей" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="totalCustomersLabel" text="0" styleClass="stats-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label fx:id="createdLabel" text="0" styleClass="stats-value" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+        <Label text="Сумма всех заказов" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="sumLabel" text="0" styleClass="stats-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="«Подтверждён»" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+        <Label text="Средний чек" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="averageLabel" text="0" styleClass="stats-value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label fx:id="confirmedLabel" text="0" styleClass="stats-value" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+
+        <Label text="Минимальный заказ" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <Label fx:id="minLabel" text="0" styleClass="stats-value" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="«В обработке»" styleClass="field-label" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+
+        <Label text="Максимальный заказ" styleClass="field-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <Label fx:id="maxLabel" text="0" styleClass="stats-value" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label fx:id="processingLabel" text="0" styleClass="stats-value" GridPane.rowIndex="6" GridPane.columnIndex="2"/>
+
+        <Label text="Доля завершённых заказов" styleClass="field-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <Label fx:id="completedShareLabel" text="0 %" styleClass="stats-value" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        <Label text="«Завершён» / «Отменён»" styleClass="field-label" GridPane.rowIndex="7" GridPane.columnIndex="2"/>
+
+        <Label text="Уникальных дат заказов" styleClass="field-label" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <Label fx:id="uniqueDatesLabel" text="0" styleClass="stats-value" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+        <Label text="Период заказов" styleClass="field-label" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <Label fx:id="orderPeriodLabel" text="—" styleClass="stats-value"
+               GridPane.rowIndex="9" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+        <HBox spacing="6" alignment="CENTER_LEFT" GridPane.rowIndex="8" GridPane.columnIndex="2">
+            <Label fx:id="completedLabel" text="0" styleClass="stats-value"/>
+            <Label text="/" styleClass="field-label"/>
+            <Label fx:id="cancelledLabel" text="0" styleClass="stats-value"/>
+        </HBox>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Сумма заказов по каждому покупателю (JOIN + GROUP BY)" styleClass="stats-header"/>
+
+    <TableView fx:id="byCustomerTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="byCustomerNameColumn" text="Покупатель" prefWidth="230"/>
+            <TableColumn fx:id="byCustomerOrdersColumn" text="Заказов" prefWidth="90"/>
+            <TableColumn fx:id="byCustomerSumColumn" text="Сумма, руб." prefWidth="130"/>
+        </columns>
+        <placeholder>
+            <Label text="Нет данных" styleClass="empty-label"/>
+        </placeholder>
+    </TableView>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Закрыть" onAction="#onClose" styleClass="btn-action" cancelButton="true"/>
+    </HBox>
+</VBox>

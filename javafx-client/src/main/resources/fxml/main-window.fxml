@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Главное окно КР2: просмотр, добавление, редактирование, удаление,
+    поиск, фильтрация, сортировка, статистика и экспорт.
+    Все обработчики кнопок — методы MainWindowController.
+-->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ru.mirea.farmermarket.fx.controller.MainWindowController"
+            stylesheets="@../css/app.css"
+            styleClass="root-pane">
+
+    <!-- ==================== Шапка ==================== -->
+    <top>
+        <VBox spacing="2" styleClass="app-header">
+            <padding>
+                <Insets top="10" right="14" bottom="10" left="14"/>
+            </padding>
+            <Label text="Фермерский рынок — управление заказами" styleClass="app-title"/>
+            <Label text="JavaFX + JDBC · база PostgreSQL из КР1 · сущности: заказы и покупатели (1:N)"
+                   styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- ==================== Центр: вкладки ==================== -->
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- ====== Вкладка «Заказы» ====== -->
+            <Tab fx:id="ordersTab" text="Заказы">
+                <content>
+                <BorderPane>
+                    <top>
+                        <VBox spacing="6">
+                            <padding>
+                                <Insets top="8" right="10" bottom="4" left="10"/>
+                            </padding>
+
+                            <!-- Ряд 1: действия с заказами -->
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Button text="Добавить" onAction="#onAddOrder" styleClass="btn-primary"/>
+                                <Button text="Редактировать" onAction="#onEditOrder" styleClass="btn-action"/>
+                                <Button text="Удалить" onAction="#onDeleteOrder" styleClass="btn-danger"/>
+                                <Button text="Обновить" onAction="#onRefreshOrders" styleClass="btn-action"/>
+                                <HBox HBox.hgrow="ALWAYS"/>
+                                <Button text="Статистика" onAction="#onShowStatistics" styleClass="btn-action"/>
+                                <Button text="Экспорт…" onAction="#onExport" styleClass="btn-action"/>
+                                <Label fx:id="ordersCountLabel" text="Показано заказов: 0" styleClass="count-label"/>
+                            </HBox>
+
+                            <!-- Ряд 2: поиск (номер заказа / дата ГГГГ-ММ-ДД / имя покупателя) -->
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Label text="Найти:" styleClass="field-label"/>
+                                <TextField fx:id="searchField" promptText="№ заказа, имя покупателя или дата ГГГГ-ММ-ДД"
+                                           HBox.hgrow="ALWAYS" prefWidth="340"/>
+                                <Button text="Найти" onAction="#onApply" styleClass="btn-action"/>
+                                <Button text="Сбросить" onAction="#onResetFilters" styleClass="btn-action"/>
+                            </HBox>
+
+                            <!-- Ряд 3: фильтры и сортировка -->
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Label text="Статус:" styleClass="field-label"/>
+                                <ComboBox fx:id="statusFilterCombo" prefWidth="150"/>
+                                <Label text="Доставка:" styleClass="field-label"/>
+                                <ComboBox fx:id="deliveryFilterCombo" prefWidth="170"/>
+                                <Label text="Сортировка:" styleClass="field-label"/>
+                                <ComboBox fx:id="sortFieldCombo" prefWidth="120"/>
+                                <ComboBox fx:id="sortDirectionCombo" prefWidth="150"/>
+                                <Button text="Применить" onAction="#onApply" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+
+                    <!-- Таблица заказов -->
+                    <center>
+                        <TableView fx:id="ordersTable" styleClass="orders-table">
+                            <columns>
+                                <TableColumn fx:id="colOrderId" text="№" prefWidth="55"/>
+                                <TableColumn fx:id="colOrderDate" text="Дата" prefWidth="95"/>
+                                <TableColumn fx:id="colOrderCustomer" text="Покупатель" prefWidth="200"/>
+                                <TableColumn fx:id="colOrderStatus" text="Статус" prefWidth="120"/>
+                                <TableColumn fx:id="colOrderPrice" text="Сумма, руб." prefWidth="110"/>
+                                <TableColumn fx:id="colOrderDelivery" text="Доставка" prefWidth="110"/>
+                                <TableColumn fx:id="colOrderComment" text="Комментарий" prefWidth="240"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="Нет данных. Нажмите «Обновить» или измените условия поиска."
+                                       styleClass="empty-label"/>
+                            </placeholder>
+                        </TableView>
+                    </center>
+
+                    <!-- Просмотр выбранного заказа и его покупателя (связанные данные) -->
+                    <bottom>
+                        <TitledPane text="Сведения о выбранном заказе и покупателе" expanded="true"
+                                    collapsible="true" styleClass="detail-pane">
+                            <content>
+                            <GridPane hgap="18" vgap="6">
+                                <padding>
+                                    <Insets top="8" right="12" bottom="10" left="12"/>
+                                </padding>
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="16"/>
+                                    <ColumnConstraints percentWidth="17"/>
+                                    <ColumnConstraints percentWidth="17"/>
+                                    <ColumnConstraints percentWidth="17"/>
+                                    <ColumnConstraints percentWidth="16"/>
+                                    <ColumnConstraints percentWidth="17"/>
+                                </columnConstraints>
+
+                                <Label text="Заказ №:" styleClass="detail-caption" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="detailIdValue" text="—" styleClass="detail-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Дата:" styleClass="detail-caption" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <Label fx:id="detailDateValue" text="—" styleClass="detail-value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                <Label text="Статус:" styleClass="detail-caption" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+                                <Label fx:id="detailStatusValue" text="—" styleClass="detail-value" GridPane.rowIndex="0" GridPane.columnIndex="5"/>
+
+                                <Label text="Сумма:" styleClass="detail-caption" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="detailPriceValue" text="—" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Доставка:" styleClass="detail-caption" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                <Label fx:id="detailDeliveryValue" text="—" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                <Label text="Комментарий:" styleClass="detail-caption" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
+                                <Label fx:id="detailCommentValue" text="—" styleClass="detail-value" GridPane.rowIndex="1" GridPane.columnIndex="5" wrapText="true"/>
+
+                                <Label text="Покупатель:" styleClass="detail-caption" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="detailCustomerNameValue" text="—" styleClass="detail-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Телефон:" styleClass="detail-caption" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                <Label fx:id="detailCustomerPhoneValue" text="—" styleClass="detail-value" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                                <Label text="Email:" styleClass="detail-caption" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
+                                <Label fx:id="detailCustomerEmailValue" text="—" styleClass="detail-value" GridPane.rowIndex="2" GridPane.columnIndex="5"/>
+                            </GridPane>
+                            </content>
+                        </TitledPane>
+                    </bottom>
+                </BorderPane>
+                </content>
+            </Tab>
+
+            <!-- ====== Вкладка «Покупатели» ====== -->
+            <Tab text="Покупатели">
+                <content>
+                <BorderPane>
+                    <top>
+                        <VBox spacing="6">
+                            <padding>
+                                <Insets top="8" right="10" bottom="4" left="10"/>
+                            </padding>
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Button text="Добавить" onAction="#onAddCustomer" styleClass="btn-primary"/>
+                                <Button text="Редактировать" onAction="#onEditCustomer" styleClass="btn-action"/>
+                                <Button text="Удалить" onAction="#onDeleteCustomer" styleClass="btn-danger"/>
+                                <Button text="Обновить" onAction="#onRefreshCustomers" styleClass="btn-action"/>
+                            </HBox>
+                            <HBox spacing="6" alignment="CENTER_LEFT">
+                                <Label text="Найти по имени:" styleClass="field-label"/>
+                                <TextField fx:id="customerSearchField" promptText="часть фамилии или имени"
+                                           HBox.hgrow="ALWAYS" prefWidth="340"/>
+                                <Button text="Найти" onAction="#onSearchCustomer" styleClass="btn-action"/>
+                                <Button text="Сбросить" onAction="#onRefreshCustomers" styleClass="btn-action"/>
+                                <HBox HBox.hgrow="ALWAYS"/>
+                                <Button text="К заказам" onAction="#goToOrdersTab" styleClass="btn-action"/>
+                            </HBox>
+                        </VBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="customersTable" styleClass="customers-table">
+                            <columns>
+                                <TableColumn fx:id="colCustomerId" text="№" prefWidth="55"/>
+                                <TableColumn fx:id="colCustomerName" text="ФИО" prefWidth="280"/>
+                                <TableColumn fx:id="colCustomerPhone" text="Телефон" prefWidth="160"/>
+                                <TableColumn fx:id="colCustomerEmail" text="Email" prefWidth="220"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="Нет данных. Нажмите «Обновить»." styleClass="empty-label"/>
+                            </placeholder>
+                        </TableView>
+                    </center>
+                </BorderPane>
+                </content>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- ==================== Нижняя подпись ==================== -->
+    <bottom>
+        <HBox styleClass="app-footer">
+            <padding>
+                <Insets top="5" right="12" bottom="5" left="12"/>
+            </padding>
+            <Label text="Слои приложения: Controller (JavaFX) → Service (бизнес-правила) → Repository (SQL/JDBC) → PostgreSQL"
+                   styleClass="footer-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>

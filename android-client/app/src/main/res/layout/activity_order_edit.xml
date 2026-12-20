@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary"
+        app:title="Карточка заказа"
+        app:titleTextColor="@android:color/white"
+        app:navigationIcon="@drawable/ic_arrow_back" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <EditText android:id="@+id/orderNumber" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Номер заказа *" android:maxLength="50" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Покупатель *" android:layout_marginTop="10dp" />
+            <Spinner android:id="@+id/customer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <EditText android:id="@+id/orderDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Дата заказа YYYY-MM-DD" android:inputType="date" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Статус *" android:layout_marginTop="10dp" />
+            <Spinner android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/totalPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Сумма заказа, ₽ *"
+                android:inputType="numberDecimal" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Способ получения *" android:layout_marginTop="10dp" />
+            <Spinner android:id="@+id/deliveryType" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <CheckBox android:id="@+id/paid" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Заказ оплачен" />
+
+            <EditText android:id="@+id/comment" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Комментарий" android:maxLength="255" />
+            <EditText android:id="@+id/tags" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Теги через запятую" android:maxLength="1000" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Сохранить"
+                android:layout_marginTop="18dp" />
+
+            <ProgressBar
+                android:id="@+id/progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

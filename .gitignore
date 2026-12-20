@@ -1,0 +1,9 @@
+target/
+export/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.env
+backend/.env

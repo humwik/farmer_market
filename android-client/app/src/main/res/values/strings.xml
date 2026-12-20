@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Фермерский рынок</string>
+    <string name="login">Войти</string>
+    <string name="email">Email</string>
+    <string name="password">Пароль</string>
+    <string name="orders">Заказы</string>
+    <string name="analytics">Аналитика</string>
+    <string name="customers">Покупатели</string>
+    <string name="users">Пользователи</string>
+    <string name="audit">Аудит</string>
+    <string name="logout">Выйти</string>
+</resources>

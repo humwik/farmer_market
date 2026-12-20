@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="430" viewBox="0 0 1040 430"
+     font-family="Segoe UI, Tahoma, Arial, sans-serif">
+  <rect width="1040" height="430" fill="#ffffff"/>
+
+  <text x="520" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1b5e20">
+    КР1 «Фермерский рынок» — ER-диаграмма базы данных
+  </text>
+  <text x="520" y="57" text-anchor="middle" font-size="13" fill="#555555">
+    Связь Customer 1 : N Order — один покупатель может оформить много заказов
+  </text>
+
+  <!-- ================= customers ================= -->
+  <g>
+    <rect x="60" y="90" width="370" height="174" rx="6" fill="#fafafa" stroke="#2e7d32" stroke-width="2"/>
+    <path d="M60 96 a6 6 0 0 1 6 -6 h358 a6 6 0 0 1 6 6 v28 h-370 z" fill="#2e7d32"/>
+    <text x="78" y="113" font-size="15" font-weight="bold" fill="#ffffff">customers — Покупатели</text>
+
+    <g font-size="12">
+      <rect x="61" y="124" width="368" height="26" fill="#ffffff"/>
+      <text x="78" y="141" font-weight="bold" fill="#222222">id</text>
+      <text x="215" y="141" fill="#444444">SERIAL</text>
+      <text x="418" y="141" text-anchor="end" fill="#b71c1c" font-weight="bold">PRIMARY KEY</text>
+
+      <rect x="61" y="150" width="368" height="26" fill="#f0f4f0"/>
+      <text x="78" y="167" fill="#222222">name</text>
+      <text x="215" y="167" fill="#444444">VARCHAR(100)</text>
+      <text x="418" y="167" text-anchor="end" fill="#e65100">NOT NULL</text>
+
+      <rect x="61" y="176" width="368" height="26" fill="#ffffff"/>
+      <text x="78" y="193" fill="#222222">phone</text>
+      <text x="215" y="193" fill="#444444">VARCHAR(20)</text>
+      <text x="418" y="193" text-anchor="end" fill="#e65100">NOT NULL UNIQUE</text>
+
+      <rect x="61" y="202" width="368" height="26" fill="#f0f4f0"/>
+      <text x="78" y="219" fill="#222222">email</text>
+      <text x="215" y="219" fill="#444444">VARCHAR(100)</text>
+      <text x="418" y="219" text-anchor="end" fill="#e65100">NOT NULL UNIQUE</text>
+
+      <rect x="61" y="228" width="368" height="26" fill="#ffffff"/>
+      <text x="78" y="245" fill="#222222">created_at</text>
+      <text x="215" y="245" fill="#444444">TIMESTAMP</text>
+      <text x="418" y="245" text-anchor="end" fill="#444444">DEFAULT NOW()</text>
+    </g>
+    <rect x="60" y="90" width="370" height="174" rx="6" fill="none" stroke="#2e7d32" stroke-width="2"/>
+  </g>
+
+  <!-- ================= orders ================= -->
+  <g>
+    <rect x="620" y="90" width="380" height="226" rx="6" fill="#fafafa" stroke="#1565c0" stroke-width="2"/>
+    <path d="M620 96 a6 6 0 0 1 6 -6 h368 a6 6 0 0 1 6 6 v28 h-380 z" fill="#1565c0"/>
+    <text x="638" y="113" font-size="15" font-weight="bold" fill="#ffffff">orders — Заказы (основная сущность)</text>
+
+    <g font-size="12">
+      <rect x="621" y="124" width="378" height="26" fill="#ffffff"/>
+      <text x="638" y="141" font-weight="bold" fill="#222222">id</text>
+      <text x="775" y="141" fill="#444444">SERIAL</text>
+      <text x="988" y="141" text-anchor="end" fill="#b71c1c" font-weight="bold">PRIMARY KEY</text>
+
+      <rect x="621" y="150" width="378" height="26" fill="#fff8e1"/>
+      <text x="638" y="167" font-weight="bold" fill="#222222">customer_id</text>
+      <text x="775" y="167" fill="#444444">INTEGER</text>
+      <text x="988" y="167" text-anchor="end" fill="#b71c1c">FOREIGN KEY → customers.id</text>
+
+      <rect x="621" y="176" width="378" height="26" fill="#ffffff"/>
+      <text x="638" y="193" fill="#222222">order_date</text>
+      <text x="775" y="193" fill="#444444">DATE</text>
+      <text x="988" y="193" text-anchor="end" fill="#e65100">NOT NULL DEFAULT</text>
+
+      <rect x="621" y="202" width="378" height="26" fill="#f0f4f0"/>
+      <text x="638" y="219" fill="#222222">status</text>
+      <text x="775" y="219" fill="#444444">VARCHAR(20)</text>
+      <text x="988" y="219" text-anchor="end" fill="#e65100">NOT NULL CHECK (5 значений)</text>
+
+      <rect x="621" y="228" width="378" height="26" fill="#ffffff"/>
+      <text x="638" y="245" fill="#222222">total_price</text>
+      <text x="775" y="245" fill="#444444">NUMERIC(12,2)</text>
+      <text x="988" y="245" text-anchor="end" fill="#e65100">NOT NULL CHECK (&gt; 0)</text>
+
+      <rect x="621" y="254" width="378" height="26" fill="#f0f4f0"/>
+      <text x="638" y="271" fill="#222222">delivery_type</text>
+      <text x="775" y="271" fill="#444444">VARCHAR(30)</text>
+      <text x="988" y="271" text-anchor="end" fill="#e65100">NOT NULL CHECK (3 значения)</text>
+
+      <rect x="621" y="280" width="378" height="26" fill="#ffffff"/>
+      <text x="638" y="297" fill="#222222">comment</text>
+      <text x="775" y="297" fill="#444444">VARCHAR(255)</text>
+      <text x="988" y="297" text-anchor="end" fill="#444444">NULL</text>
+    </g>
+    <rect x="620" y="90" width="380" height="226" rx="6" fill="none" stroke="#1565c0" stroke-width="2"/>
+  </g>
+
+  <!-- ================= связь 1 : N ================= -->
+  <g stroke="#37474f" stroke-width="2" fill="none">
+    <path d="M430 165 H525 V165 H620"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#37474f">
+    <text x="443" y="157">1</text>
+    <text x="598" y="157">N</text>
+  </g>
+  <g stroke="#37474f" stroke-width="2">
+    <line x1="430" y1="159" x2="430" y2="171"/>
+    <line x1="610" y1="157" x2="620" y2="173"/>
+    <line x1="620" y1="157" x2="610" y2="173"/>
+  </g>
+  <text x="525" y="150" text-anchor="middle" font-size="11" fill="#546e7a">
+    fk_orders_customer
+  </text>
+  <text x="525" y="185" text-anchor="middle" font-size="11" fill="#546e7a">
+    ON DELETE RESTRICT
+  </text>
+
+  <!-- ================= легенда ================= -->
+  <g font-size="12">
+    <rect x="60" y="340" width="940" height="70" rx="6" fill="#f5f7fa" stroke="#cfd8dc"/>
+    <text x="78" y="363" font-weight="bold" fill="#1b5e20">Ограничения:</text>
+    <text x="78" y="384" fill="#333333">PRIMARY KEY — первичный ключ (id в обеих таблицах)</text>
+    <text x="440" y="384" fill="#333333">FOREIGN KEY — внешний ключ orders.customer_id</text>
+    <text x="78" y="401" fill="#333333">NOT NULL — запрет пустых значений</text>
+    <text x="440" y="401" fill="#333333">UNIQUE — уникальность телефона и email</text>
+    <text x="760" y="363" font-weight="bold" fill="#1b5e20">CHECK:</text>
+    <text x="760" y="384" fill="#333333">total_price &gt; 0</text>
+    <text x="760" y="401" fill="#333333">status, delivery_type — фиксированные значения</text>
+  </g>
+</svg>
